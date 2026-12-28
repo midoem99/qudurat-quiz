@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار القدرات — المهارات والقوانين</title>
+<meta name="theme-color" content="#0f6b57">
+<style>
+  :root{
+    --bg:#f3f6f4; --card:#ffffff; --ink:#12241f; --muted:#68796f;
+    --green:#0f6b57; --green-2:#128a6f; --green-soft:#e6f2ee;
+    --amber:#c2760a; --amber-soft:#fdf1dd;
+    --red:#b3261e; --red-soft:#fbe9e7;
+    --line:#e2e8e4; --radius:18px;
+    --shadow:0 1px 2px rgba(18,36,31,.05), 0 8px 24px rgba(18,36,31,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.7; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+  header.top{
+    background:linear-gradient(135deg,#0f6b57,#128a6f 60%,#16a085);
+    color:#fff;padding:20px 0 18px;margin-bottom:18px;
+    box-shadow:0 6px 18px rgba(15,107,87,.18);
+  }
+  header.top .wrap{padding-bottom:0}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{
+    width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);
+    display:grid;place-items:center;font-weight:700;font-size:20px;flex:0 0 auto;
+  }
+  h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px}
+  .sub{font-size:13px;opacity:.9;margin:2px 0 0}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+  .card h2{font-size:17px;margin:0 0 10px}
+  .card p{margin:0 0 10px}
+  .muted{color:var(--muted);font-size:14px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:0;border-radius:14px;padding:13px 18px;font-size:16px;font-family:inherit;
+    background:var(--green);color:#fff;cursor:pointer;font-weight:600;width:100%;
+    transition:transform .06s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.99)}
+  .btn.secondary{background:var(--green-soft);color:var(--green)}
+  .btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}
+  .btn.amber{background:var(--amber)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .btn.small{width:auto;padding:9px 14px;font-size:14px;border-radius:11px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>*{flex:1 1 160px}
+  input[type=text],input[type=password]{
+    width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;
+    font-size:16px;font-family:inherit;background:#fff;color:var(--ink)
+  }
+  input:focus{outline:2px solid rgba(18,138,111,.35);border-color:var(--green-2)}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);color:var(--green);
+    border-radius:999px;padding:8px 14px;font-size:14px;border:1px solid transparent;cursor:pointer;
+    font-family:inherit;font-weight:600;
+  }
+  .chip.on{background:var(--green);color:#fff}
+  .chip.plain{background:#fff;border-color:var(--line);color:var(--ink);font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .skill{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;
+    width:100%;font-family:inherit;font-size:15px;text-align:start;color:var(--ink)
+  }
+  .skill:last-child{border-bottom:0}
+  .skill .meta{font-size:12px;color:var(--muted)}
+  .bar{height:7px;background:#eef2f0;border-radius:999px;overflow:hidden;margin-top:6px}
+  .bar>i{display:block;height:100%;background:var(--green-2);border-radius:999px}
+  .bar.low>i{background:var(--amber)}
+  .bar.bad>i{background:var(--red)}
+  .progress{height:8px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin-top:12px}
+  .progress>i{display:block;height:100%;background:#ffd58a;border-radius:999px;transition:width .2s ease}
+  .qhead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:8px;gap:8px}
+  .tag{background:var(--green-soft);color:var(--green);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+  .qtext{font-size:18px;font-weight:600;line-height:1.9;white-space:pre-line;margin:6px 0 16px}
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:start;font-family:inherit;
+    background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;
+    font-size:16px;cursor:pointer;color:var(--ink);transition:border-color .12s,background .12s;
+  }
+  .opt:hover{border-color:#c9d8d2}
+  .opt .k{
+    width:26px;height:26px;border-radius:50%;background:#f0f4f2;color:var(--muted);
+    display:grid;place-items:center;font-size:13px;font-weight:700;flex:0 0 auto
+  }
+  .opt.on{border-color:var(--green);background:var(--green-soft)}
+  .opt.on .k{background:var(--green);color:#fff}
+  .opt.right{border-color:#2e9e6b;background:#e9f7f0}
+  .opt.right .k{background:#2e9e6b;color:#fff}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+  .opt.wrong .k{background:var(--red);color:#fff}
+  .score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .ring{
+    --p:0; width:104px;height:104px;border-radius:50%;flex:0 0 auto;
+    background:conic-gradient(var(--green-2) calc(var(--p)*1%), #e9efec 0);
+    display:grid;place-items:center;position:relative
+  }
+  .ring::after{content:"";position:absolute;inset:9px;background:#fff;border-radius:50%}
+  .ring b{position:relative;font-size:24px;z-index:1}
+  .ring b span{font-size:13px;color:var(--muted)}
+  .stat{flex:1 1 140px}
+  .stat .n{font-size:22px;font-weight:700}
+  .stat .l{font-size:13px;color:var(--muted)}
+  details.rev{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  details.rev summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+  details.rev summary::-webkit-details-marker{display:none}
+  details.rev .body{margin-top:10px;font-size:14px;color:#2c3b36}
+  .law{background:var(--amber-soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+  .law b{color:var(--amber)}
+  .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+  .pill.ok{background:#e9f7f0;color:#1c7a51}
+  .pill.no{background:var(--red-soft);color:var(--red)}
+  .pill.skip{background:#f0f4f2;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 8px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:12px;color:var(--muted);font-weight:600}
+  tr.st{cursor:pointer}
+  tr.st:hover{background:#fafcfb}
+  .hist{background:#fafcfb;border-radius:12px;padding:10px 12px;margin-top:6px;font-size:13px}
+  .hist div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--line)}
+  .hist div:last-child{border-bottom:0}
+  .notice{border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+  .notice.err{background:var(--red-soft);color:#7a1c16}
+  .notice.info{background:var(--amber-soft);color:#6b4300}
+  .hidden{display:none !important}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 0}
+  .skillsplit{display:flex;gap:8px;margin:0 0 6px}
+  .skillsplit .chip{flex:1;justify-content:center}
+  @media (min-width:700px){
+    h1{font-size:21px}
+    .wrap{padding:0 24px 64px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">ق</div>
+      <div>
+        <h1>اختبار القدرات — المهارات والقوانين</h1>
+        <p class="sub" id="whoami">مهارات كمية ولفظية مصنّفة، وتصحيح تلقائي</p>
+      </div>
+    </div>
+    <div class="progress hidden" id="topbar"><i id="topfill" style="width:0%"></i></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="notice"></div>
+  <div id="app"></div>
+  <footer>المهارات والقوانين مستندة إلى مهارات اختبار القدرات العامة.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var API = "https://tmgkutgylsjgwlpxjcfz.supabase.co";
+  var KEY = "sb_publishable_XSe_GWCcgMO4e-HEhj__vQ_jS_Byd6t";
+  var LS = { name:"qdr.name.v1", names:"qdr.names.v1", log:"qdr.log.v1", bank:"qdr.bank.v1" };
+
+  var app = document.getElementById("app");
+  var notice = document.getElementById("notice");
+  var topbar = document.getElementById("topbar");
+  var topfill = document.getElementById("topfill");
+  var whoami = document.getElementById("whoami");
+
+  var state = { bank:null, screen:"home", attempt:null, report:null, err:"" };
+
+  function store(k, v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"null");
+      localStorage.setItem(k, JSON.stringify(v)); return v; }catch(e){ return null; } }
+  function get(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]; }); }
+
+  function rpc(fn, body){
+    return fetch(API + "/rest/v1/rpc/" + fn, {
+      method:"POST",
+      headers:{ "apikey":KEY, "Authorization":"Bearer "+KEY, "Content-Type":"application/json" },
+      body: JSON.stringify(body || {})
+    }).then(function(r){
+      return r.json().then(function(j){
+        if(!r.ok) throw new Error((j && (j.message||j.error)) || ("HTTP "+r.status));
+        return j;
+      });
+    });
+  }
+
+  function setNotice(html, kind){
+    notice.innerHTML = html ? '<div class="notice '+(kind||"info")+'">'+html+'</div>' : "";
+  }
+
+  function loadBank(){
+    var cached = get(LS.bank);
+    if(cached && cached.data && cached.data.length){ state.bank = cached.data; return Promise.resolve(cached.data); }
+    return rpc("quiz_questions_public", {}).then(function(rows){
+      state.bank = rows || [];
+      store(LS.bank, { at: Date.now(), data: state.bank });
+      return state.bank;
+    });
+  }
+
+  function myName(){ return get(LS.name) || ""; }
+  function setMyName(n){
+    store(LS.name, n);
+    var list = get(LS.names) || [];
+    list = list.filter(function(x){ return x !== n; });
+    list.unshift(n);
+    store(LS.names, list.slice(0,8));
+    renderWho();
+  }
+  function renderWho(){
+    var n = myName();
+    whoami.textContent = n ? ("الطالب: " + n) : "مهارات كمية ولفظية مصنّفة، وتصحيح تلقائي";
+  }
+
+  function skillLabels(){
+    var m = {};
+    (state.bank||[]).forEach(function(q){ m[q.skill] = q.label; });
+    return m;
+  }
+  function skillCount(sk){
+    return (state.bank||[]).filter(function(q){ return q.skill===sk; }).length;
+  }
+  function skillsByKind(){
+    var labels = skillLabels(), order = [];
+    (state.bank||[]).forEach(function(q){ if(order.indexOf(q.skill)<0) order.push(q.skill); });
+    return order.map(function(sk){ return { key:sk, label:labels[sk], n:skillCount(sk) }; });
+  }
+
+  // ---------- local history ----------
+  function myLog(){
+    var all = get(LS.log) || {};
+    return all[myName()] || [];
+  }
+  function pushLog(entry){
+    var all = get(LS.log) || {};
+    var n = myName(); if(!n) return;
+    all[n] = (all[n] || []).concat([entry]).slice(-30);
+    store(LS.log, all);
+  }
+  function skillStatsLocal(){
+    var acc = {};
+    myLog().forEach(function(a){
+      Object.keys(a.skills||{}).forEach(function(k){
+        var s = a.skills[k];
+        if(!acc[k]) acc[k] = { t:0, c:0 };
+        acc[k].t += s.t; acc[k].c += s.c;
+      });
+    });
+    return acc;
+  }
+
+  // ---------- screens ----------
+  function render(){
+    renderWho();
+    if(state.screen === "quiz") return renderQuiz();
+    if(state.screen === "result") return renderResult();
+    if(state.screen === "skills") return renderSkills();
+    if(state.screen === "progress") return renderProgress();
+    if(state.screen === "teacher") return renderTeacher();
+    return renderHome();
+  }
+
+  function nameGate(){
+    var names = get(LS.names) || [];
+    var chips = names.map(function(n){
+      return '<button class="chip plain" data-name="'+esc(n)+'">'+esc(n)+'</button>';
+    }).join("");
+    return '<div class="card">'
+      + '<h2>من أنت؟</h2>'
+      + '<p class="muted">اكتب اسمك مرة واحدة، وستجده محفوظًا في هذا الجهاز في المرات القادمة.</p>'
+      + (chips ? '<div class="chips" style="margin-bottom:14px">'+chips+'</div>' : '')
+      + '<input type="text" id="newname" placeholder="الاسم (مثال: محمد ع.)" autocomplete="off" maxlength="40">'
+      + '<div style="height:10px"></div>'
+      + '<button class="btn" id="saveName">ابدأ باسمي</button>'
+      + '</div>';
+  }
+
+  function renderHome(){
+    topbar.classList.add("hidden");
+    if(!myName()){
+      app.innerHTML = nameGate()
+        + '<div class="card"><h2>كيف يعمل؟</h2>'
+        + '<p class="muted">أسئلة مصنّفة على ٢١ مهارة في الكمي واللفظي، مع القانون والشرح بعد كل محاولة. '
+        + 'تصحيحك يُحفظ لكي يتابع المعلم تقدمك، ولا يمكن لأي طالب رؤية نتائج غيره.</p></div>';
+      return;
+    }
+    var log = myLog();
+    var last = log[log.length-1];
+    var acc = skillStatsLocal();
+    var keys = Object.keys(acc);
+    var tt = 0, cc = 0;
+    keys.forEach(function(k){ tt += acc[k].t; cc += acc[k].c; });
+    var pct = tt ? Math.round(cc*100/tt) : 0;
+
+    var weak = keys.map(function(k){ return { k:k, p: acc[k].t ? Math.round(acc[k].c*100/acc[k].t) : 0, t:acc[k].t }; })
+      .filter(function(x){ return x.t >= 2; })
+      .sort(function(a,b){ return a.p-b.p; }).slice(0,3);
+
+    app.innerHTML =
+      '<div class="card">'
+      + '<h2>أهلًا '+esc(myName())+'</h2>'
+      + (log.length
+          ? '<p class="muted">آخر محاولة: '+esc(fmtDate(last.at))+' — '+last.correct+' من '+last.total+' ('+last.pct+'٪)</p>'
+          : '<p class="muted">لم تُكمل أي محاولة بعد. ابدأ باختبار سريع من ١٠ أسئلة.</p>')
+      + '<div class="row" style="margin-top:6px">'
+      +   '<button class="btn" data-act="quick">اختبار سريع (١٠ أسئلة)</button>'
+      +   '<button class="btn secondary" data-act="full">اختبار شامل ('+(state.bank?state.bank.length:0)+' سؤالًا)</button>'
+      + '</div>'
+      + '<div style="height:10px"></div>'
+      + '<div class="row">'
+      +   '<button class="btn ghost" data-act="skills">تدرّب على مهارة</button>'
+      +   '<button class="btn ghost" data-act="progress">تقدّمي</button>'
+      + '</div>'
+      + '</div>'
+      + (log.length ? '<div class="card"><h2>ملخص تقدمك</h2>'
+          + '<div class="score"><div class="ring" style="--p:'+pct+'"><b>'+pct+'<span>٪</span></b></div>'
+          + '<div class="stat"><div class="n">'+log.length+'</div><div class="l">محاولات</div></div>'
+          + '<div class="stat"><div class="n">'+cc+' / '+tt+'</div><div class="l">إجابات صحيحة</div></div></div>'
+          + (weak.length ? '<p class="muted" style="margin-top:14px">أضعف المهارات عندك الآن: '
+              + weak.map(function(w){ return esc(skillLabels()[w.k]||w.k)+' ('+w.p+'٪)'; }).join(' · ')+'</p>' : '')
+          + '</div>' : '')
+      + '<div class="card"><h2>لوحة المعلم</h2>'
+      + '<p class="muted">متابعة نتائج جميع الطلاب. تحتاج رمز الدخول الخاص بالمعلم.</p>'
+      + '<button class="btn ghost" data-act="teacher">فتح لوحة المتابعة</button></div>';
+  }
+
+  function renderSkills(){
+    topbar.classList.add("hidden");
+    var acc = skillStatsLocal();
+    var list = skillsByKind();
+    var rows = list.map(function(s){
+      var a = acc[s.key];
+      var p = a && a.t ? Math.round(a.c*100/a.t) : null;
+      var cls = p===null ? "" : (p<50 ? "bar bad" : (p<75 ? "bar low" : "bar"));
+      return '<button class="skill" data-skill="'+s.key+'">'
+        + '<span><b>'+esc(s.label)+'</b><div class="meta">'+s.n+' أسئلة'
+        + (p===null ? ' · لم تُجرّب بعد' : ' · دقتك '+p+'٪')+'</div>'
+        + '<div class="'+cls+'"><i style="width:'+(p===null?0:p)+'%"></i></div></span>'
+        + '<span class="muted">›</span></button>';
+    }).join("");
+    app.innerHTML = '<div class="card"><div class="row" style="margin-bottom:6px">'
+      + '<button class="btn ghost small" data-act="home">رجوع</button></div>'
+      + '<h2>اختر مهارة</h2><p class="muted">كل مهارة لها أسئلتها وقوانينها.</p>'
+      + rows + '</div>';
+  }
+
+  function renderProgress(){
+    topbar.classList.add("hidden");
+    var log = myLog().slice().reverse();
+    var acc = skillStatsLocal();
+    var labels = skillLabels();
+    var keys = Object.keys(acc).sort(function(a,b){
+      var pa = acc[a].t?acc[a].c/acc[a].t:0, pb = acc[b].t?acc[b].c/acc[b].t:0; return pa-pb; });
+    var skillRows = keys.map(function(k){
+      var p = Math.round(acc[k].c*100/acc[k].t);
+      var cls = p<50 ? "bar bad" : (p<75 ? "bar low" : "bar");
+      return '<div style="padding:8px 0;border-bottom:1px solid var(--line)">'
+        + '<div style="display:flex;justify-content:space-between;font-size:14px"><span>'+esc(labels[k]||k)+'</span><span class="muted">'+acc[k].c+'/'+acc[k].t+' · '+p+'٪</span></div>'
+        + '<div class="'+cls+'"><i style="width:'+p+'%"></i></div></div>';
+    }).join("");
+    var histRows = log.length ? log.map(function(a){
+      return '<div class="hist"><div><span>'+esc(fmtDate(a.at))+'</span><span>'+a.correct+'/'+a.total+' · '+a.pct+'٪</span></div></div>';
+    }).join("") : '<p class="muted">لا محاولات بعد.</p>';
+    app.innerHTML = '<div class="card"><button class="btn ghost small" data-act="home">رجوع</button>'
+      + '<h2 style="margin-top:12px">دقتك حسب المهارة</h2>'
+      + (skillRows || '<p class="muted">ابدأ اختبارًا لتظهر مهاراتك.</p>') + '</div>'
+      + '<div class="card"><h2>سجل المحاولات</h2>'+histRows
+      + '<p class="muted" style="margin-top:10px">هذا السجل محفوظ في هذا الجهاز. سجل المعلم يحتوي كل المحاولات.</p></div>';
+  }
+
+  function renderTeacher(){
+    topbar.classList.add("hidden");
+    if(!state.report){
+      app.innerHTML = '<div class="card"><button class="btn ghost small" data-act="home">رجوع</button>'
+        + '<h2 style="margin-top:12px">لوحة المعلم</h2>'
+        + '<p class="muted">أدخل رمز المعلم لعرض نتائج الطلاب. لا تشارك الرمز مع الطلاب.</p>'
+        + '<input type="password" id="pin" inputmode="numeric" placeholder="رمز الدخول" autocomplete="off">'
+        + '<div style="height:10px"></div><button class="btn" id="showReport">عرض النتائج</button></div>';
+      return;
+    }
+    var students = state.report.students || [];
+    var labels = skillLabels();
+    var rows = students.map(function(s, i){
+      var last = s.last_activity ? fmtDate(s.last_activity) : "—";
+      var weak = Object.keys(s.skills||{}).map(function(k){
+        var v = s.skills[k]; var p = v.t ? Math.round(v.c*100/v.t) : 0;
+        return { k:k, p:p, t:v.t };
+      }).filter(function(x){ return x.t>=2; }).sort(function(a,b){ return a.p-b.p; }).slice(0,2);
+      return '<tr class="st" data-i="'+i+'"><td><b>'+esc(s.name)+'</b>'
+        + (weak.length? '<div class="meta muted" style="font-size:12px">أضعف: '+weak.map(function(w){ return esc(labels[w.k]||w.k)+' '+w.p+'٪'; }).join(' · ')+'</div>':'')
+        + '</td><td>'+s.attempts+'</td><td>'+(s.last_pct==null?"—":s.last_pct+'٪')+'</td>'
+        + '<td>'+(s.avg_pct==null?"—":s.avg_pct+'٪')+'</td><td class="muted" style="font-size:12px">'+esc(last)+'</td></tr>'
+        + '<tr class="hidden" id="h'+i+'"><td colspan="5">'+historyHtml(s, labels)+'</td></tr>';
+    }).join("");
+    app.innerHTML = '<div class="card">'
+      + '<div class="row" style="margin-bottom:10px"><button class="btn ghost small" data-act="home">رجوع</button>'
+      + '<button class="btn ghost small" data-act="refresh">تحديث</button></div>'
+      + '<h2>نتائج الطلاب ('+students.length+')</h2>'
+      + (students.length ? '<div style="overflow-x:auto"><table><thead><tr><th>الطالب</th><th>محاولات</th><th>آخر نتيجة</th><th>المتوسط</th><th>آخر نشاط</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+        : '<p class="muted">لا توجد نتائج بعد.</p>')
+      + '<p class="muted" style="margin-top:12px;font-size:13px">اضغط على اسم الطالب لعرض محاولاته.</p>'
+      + '</div>';
+  }
+
+  function historyHtml(s, labels){
+    var h = s.history || [];
+    if(!h.length) return '<p class="muted">لا محاولات.</p>';
+    var skills = Object.keys(s.skills||{}).map(function(k){
+      var v = s.skills[k], p = v.t ? Math.round(v.c*100/v.t) : 0;
+      var cls = p<50 ? "bar bad" : (p<75 ? "bar low" : "bar");
+      return '<div style="padding:6px 0"><div style="display:flex;justify-content:space-between;font-size:13px">'
+        + '<span>'+esc(labels[k]||k)+'</span><span class="muted">'+v.c+'/'+v.t+'</span></div>'
+        + '<div class="'+cls+'"><i style="width:'+p+'%"></i></div></div>';
+    }).join("");
+    var attempts = h.map(function(a){
+      return '<div><span>'+esc(fmtDate(a.at))+'</span><span>'+a.correct+'/'+a.total+' · '+a.pct+'٪</span></div>';
+    }).join("");
+    return '<div style="padding:6px 0 10px">'+skills+'</div>'
+      + '<div style="font-size:13px;font-weight:600;margin:6px 0">المحاولات</div>'
+      + '<div class="hist">'+attempts+'</div>';
+  }
+
+  // ---------- quiz ----------
+  function pick(mode, skill){
+    var pool = (state.bank||[]).slice();
+    if(skill) pool = pool.filter(function(q){ return q.skill === skill; });
+    if(mode === "quick"){
+      pool = shuffle(pool).slice(0, Math.min(10, pool.length));
+    }
+    if(!pool.length){ setNotice("لا توجد أسئلة لهذه المهارة.", "err"); return; }
+    var items = pool.map(function(q){
+      return { id:q.id, skill:q.skill, label:q.label, prompt:q.prompt, options:q.options,
+               order: shuffle([0,1,2,3]), chosen: null };
+    });
+    state.attempt = { items: items, i:0, started: Date.now(), mode: skill ? ("skill:"+skill) : mode };
+    state.screen = "quiz";
+    setNotice("");
+    render();
+  }
+
+  function shuffle(a){
+    a = a.slice();
+    for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+
+  function renderQuiz(){
+    var A = state.attempt;
+    if(!A) { state.screen = "home"; return render(); }
+    var q = A.items[A.i];
+    var n = A.items.length;
+    topbar.classList.remove("hidden");
+    topfill.style.width = Math.round((A.i)/n*100) + "%";
+    var opts = q.order.map(function(orig, k){
+      var on = q.chosen === orig ? " on" : "";
+      return '<button class="opt'+on+'" data-opt="'+orig+'"><span class="k">'+["أ","ب","ج","د"][k]+'</span><span>'+esc(q.options[orig])+'</span></button>';
+    }).join("");
+    app.innerHTML = '<div class="card">'
+      + '<div class="qhead"><span>سؤال '+(A.i+1)+' من '+n+'</span><span class="tag">'+esc(q.label)+'</span></div>'
+      + '<div class="qtext">'+esc(q.prompt)+'</div>'
+      + opts
+      + '<div class="row" style="margin-top:8px">'
+      +   (A.i>0 ? '<button class="btn ghost" data-act="prev">السابق</button>' : '')
+      +   '<button class="btn" data-act="next" '+(q.chosen===null?'disabled':'')+'>'
+      +     (A.i===n-1 ? 'إظهار النتيجة' : 'التالي')+'</button>'
+      + '</div>'
+      + '<div style="height:8px"></div>'
+      + '<button class="btn ghost small" data-act="quit">إنهاء والخروج</button>'
+      + '</div>';
+  }
+
+  function submitAttempt(){
+    var A = state.attempt;
+    var answers = A.items.map(function(q){ return { id:q.id, c: q.chosen===null ? -1 : q.chosen }; });
+    var secs = Math.round((Date.now() - A.started)/1000);
+    app.innerHTML = '<div class="card"><p>جارٍ التصحيح…</p></div>';
+    rpc("quiz_submit", { p_name: myName(), p_answers: answers, p_duration: secs, p_mode: A.mode })
+      .then(function(res){
+        if(!res || !res.ok){ throw new Error((res && res.error) || "تعذّر حفظ النتيجة"); }
+        var byId = {};
+        A.items.forEach(function(q){ byId[q.id] = q; });
+        var review = (res.items||[]).map(function(it){
+          var q = byId[it.id] || { prompt:"", options:[], label:"" };
+          return { q:q, it:it };
+        });
+        var skills = {};
+        Object.keys(res.skills||{}).forEach(function(k){
+          var v = res.skills[k]; skills[k] = { t:v.t, c:v.c, label:v.label };
+        });
+        state.result = { total:res.total, correct:res.correct, review:review, skills:skills };
+        pushLog({ at: Date.now(), total:res.total, correct:res.correct,
+                  pct: Math.round(res.correct*100/res.total), skills:skills, mode:A.mode });
+        state.attempt = null;
+        state.screen = "result";
+        setNotice("");
+        render();
+        window.scrollTo(0,0);
+      })
+      .catch(function(e){
+        setNotice("تعذّر إرسال النتيجة: "+esc(e.message)+". تحقق من الاتصال ثم أعد المحاولة.", "err");
+        state.screen = "home";
+        render();
+      });
+  }
+
+  function renderResult(){
+    var R = state.result;
+    if(!R){ state.screen = "home"; return render(); }
+    topbar.classList.add("hidden");
+    var pct = Math.round(R.correct*100/R.total);
+    var labels = skillLabels();
+    var skillRows = Object.keys(R.skills).map(function(k){
+      var v = R.skills[k], p = v.t ? Math.round(v.c*100/v.t) : 0;
+      var cls = p<50 ? "bar bad" : (p<75 ? "bar low" : "bar");
+      return '<div style="padding:8px 0"><div style="display:flex;justify-content:space-between;font-size:14px">'
+        + '<span>'+esc(v.label||labels[k]||k)+'</span><span class="muted">'+v.c+'/'+v.t+'</span></div>'
+        + '<div class="'+cls+'"><i style="width:'+p+'%"></i></div></div>';
+    }).join("");
+    var review = R.review.map(function(r, i){
+      var it = r.it, q = r.q;
+      var pill = it.chosen === -1 ? '<span class="pill skip">لم تُجب</span>'
+        : (it.ok ? '<span class="pill ok">صحيح</span>' : '<span class="pill no">خطأ</span>');
+      var opts = (q.options||[]).map(function(o, idx){
+        var cls = "";
+        if(idx === it.correct) cls = " right";
+        else if(idx === it.chosen) cls = " wrong";
+        return '<div class="opt '+cls.trim()+'" style="cursor:default"><span class="k">'+["أ","ب","ج","د"][idx]+'</span><span>'+esc(o)+'</span></div>';
+      }).join("");
+      return '<details class="rev"><summary>'+(i+1)+'. '+esc(q.label)+' — '+pill+'</summary>'
+        + '<div class="body"><div style="margin-bottom:8px;white-space:pre-line">'+esc(q.prompt)+'</div>'
+        + opts
+        + (it.law ? '<div class="law"><b>القانون:</b> '+esc(it.law)+'</div>' : '')
+        + (it.explain ? '<div style="margin-top:8px"><b>الشرح:</b> '+esc(it.explain)+'</div>' : '')
+        + '</div></details>';
+    }).join("");
+    app.innerHTML = '<div class="card"><div class="score">'
+      + '<div class="ring" style="--p:'+pct+'"><b>'+pct+'<span>٪</span></b></div>'
+      + '<div class="stat"><div class="n">'+R.correct+' / '+R.total+'</div><div class="l">إجابات صحيحة</div></div>'
+      + '<div class="stat"><div class="n">'+fmtDate(Date.now())+'</div><div class="l">تاريخ المحاولة</div></div>'
+      + '</div><div style="height:14px"></div>'
+      + '<div class="row"><button class="btn" data-act="again">محاولة أخرى</button>'
+      + '<button class="btn ghost" data-act="home">الرئيسية</button></div></div>'
+      + '<div class="card"><h2>دقتك في كل مهارة</h2>'+(skillRows||'<p class="muted">—</p>')+'</div>'
+      + '<div class="card"><h2>المراجعة</h2><p class="muted">افتح أي سؤال لترى الإجابة الصحيحة والقانون والشرح.</p>'+review+'</div>';
+  }
+
+  // ---------- helpers ----------
+  function fmtDate(ts){
+    try{
+      var d = new Date(ts);
+      var opts = { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" };
+      return new Intl.DateTimeFormat("ar-SA-u-nu-latn", opts).format(d);
+    }catch(e){ return ""; }
+  }
+
+  // ---------- events ----------
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-act],[data-name],[data-skill],[data-opt],[data-i]");
+    if(!t) return;
+
+    if(t.hasAttribute("data-name")){
+      setMyName(t.getAttribute("data-name"));
+      state.screen = "home"; render(); return;
+    }
+    if(t.hasAttribute("data-skill")){
+      pick("skill", t.getAttribute("data-skill")); return;
+    }
+    if(t.hasAttribute("data-opt")){
+      var A = state.attempt; if(!A) return;
+      A.items[A.i].chosen = parseInt(t.getAttribute("data-opt"), 10);
+      renderQuiz(); return;
+    }
+    if(t.hasAttribute("data-i")){
+      var row = document.getElementById("h"+t.getAttribute("data-i"));
+      if(row) row.classList.toggle("hidden");
+      return;
+    }
+    if(t.id === "saveName"){
+      var v = (document.getElementById("newname").value || "").trim();
+      if(v.length < 2){ setNotice("اكتب اسمًا من حرفين على الأقل.", "err"); return; }
+      setNotice("");
+      setMyName(v);
+      render();
+      return;
+    }
+    if(t.id === "showReport"){
+      var pin = (document.getElementById("pin").value || "").trim();
+      if(!pin){ setNotice("أدخل رمز المعلم.", "err"); return; }
+      rpc("quiz_report", { p_pin: pin }).then(function(res){
+        if(!res || !res.ok){ setNotice("الرمز غير صحيح.", "err"); return; }
+        setNotice("");
+        state.report = res; renderTeacher();
+      }).catch(function(err){
+        setNotice("تعذّر تحميل النتائج: "+esc(err.message), "err");
+      });
+      return;
+    }
+
+    var act = t.getAttribute("data-act");
+    if(act === "home"){ state.screen = "home"; state.attempt = null; state.report = null; setNotice(""); render(); window.scrollTo(0,0); return; }
+    if(act === "skills"){ state.screen = "skills"; render(); window.scrollTo(0,0); return; }
+    if(act === "progress"){ state.screen = "progress"; render(); window.scrollTo(0,0); return; }
+    if(act === "teacher"){ state.screen = "teacher"; state.report = null; setNotice(""); render(); window.scrollTo(0,0); return; }
+    if(act === "refresh"){ state.report = null; renderTeacher(); return; }
+    if(act === "quick"){ pick("quick"); window.scrollTo(0,0); return; }
+    if(act === "full"){ pick("full"); window.scrollTo(0,0); return; }
+    if(act === "again"){ pick("quick"); window.scrollTo(0,0); return; }
+    if(act === "next"){
+      var at = state.attempt; if(!at) return;
+      if(at.i === at.items.length-1){ submitAttempt(); return; }
+      at.i++; render(); window.scrollTo(0,0); return;
+    }
+    if(act === "prev"){
+      var ap = state.attempt; if(!ap || ap.i===0) return;
+      ap.i--; render(); window.scrollTo(0,0); return;
+    }
+    if(act === "quit"){
+      if(!window.confirm) { state.screen = "home"; state.attempt = null; render(); return; }
+      state.screen = "home"; state.attempt = null; render(); return;
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+      if(document.activeElement && document.activeElement.id === "newname"){ document.getElementById("saveName").click(); }
+      if(document.activeElement && document.activeElement.id === "pin"){ document.getElementById("showReport").click(); }
+    }
+  });
+
+  // ---------- boot ----------
+  render();
+  loadBank().then(function(){ render(); })
+    .catch(function(err){
+      setNotice("تعذّر تحميل الأسئلة: "+esc(err.message)+". تحقق من الاتصال بالإنترنت ثم أعد تحميل الصفحة.", "err");
+    });
+})();
+</script>
+</body>
+</html>
