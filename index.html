@@ -166,7 +166,7 @@
   "use strict";
   var API = "https://tmgkutgylsjgwlpxjcfz.supabase.co";
   var KEY = "sb_publishable_XSe_GWCcgMO4e-HEhj__vQ_jS_Byd6t";
-  var LS = { name:"qdr.name.v1", names:"qdr.names.v1", log:"qdr.log.v1", bank:"qdr.bank.v1" };
+  var LS = { ident:"qdr.ident.v1", names:"qdr.names.v1", log:"qdr.log.v1", bank:"qdr.bank.v1" };
 
   var app = document.getElementById("app");
   var notice = document.getElementById("notice");
@@ -209,12 +209,20 @@
     });
   }
 
-  function myName(){ return get(LS.name) || ""; }
-  function setMyName(n){
-    store(LS.name, n);
-    var list = get(LS.names) || [];
-    list = list.filter(function(x){ return x !== n; });
-    list.unshift(n);
+  function myIdent(){ var i = get(LS.ident); return (i && i.name) ? i : null; }
+  function myName(){ var i = myIdent(); return i ? i.name : ""; }
+  function myToken(){ var i = myIdent(); return i ? (i.token || "") : ""; }
+  function newToken(){
+    var a = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+  }
+  function setIdent(name, token){
+    var prev = myIdent();
+    var tok = token || (prev && prev.name === name ? prev.token : "") || newToken();
+    store(LS.ident, { name:name, token:tok });
+    var list = (get(LS.names) || []).filter(function(x){ return x && x.token && x.token !== tok; });
+    list.unshift({ name:name, token:tok });
     store(LS.names, list.slice(0,8));
     renderWho();
   }
@@ -240,12 +248,13 @@
   // ---------- local history ----------
   function myLog(){
     var all = get(LS.log) || {};
-    return all[myName()] || [];
+    var k = myToken(); if(!k) return [];
+    return all[k] || [];
   }
   function pushLog(entry){
     var all = get(LS.log) || {};
-    var n = myName(); if(!n) return;
-    all[n] = (all[n] || []).concat([entry]).slice(-30);
+    var k = myToken(); if(!k) return;
+    all[k] = (all[k] || []).concat([entry]).slice(-30);
     store(LS.log, all);
   }
   function skillStatsLocal(){
@@ -274,7 +283,7 @@
   function nameGate(){
     var names = get(LS.names) || [];
     var chips = names.map(function(n){
-      return '<button class="chip plain" data-name="'+esc(n)+'">'+esc(n)+'</button>';
+      return '<button class="chip plain" data-name="'+esc(n.name)+'" data-token="'+esc(n.token||"")+'">'+esc(n.name)+'</button>';
     }).join("");
     return '<div class="card">'
       + '<h2>من أنت؟</h2>'
@@ -485,9 +494,10 @@
     var answers = A.items.map(function(q){ return { id:q.id, c: q.chosen===null ? -1 : q.chosen }; });
     var secs = Math.round((Date.now() - A.started)/1000);
     app.innerHTML = '<div class="card"><p>جارٍ التصحيح…</p></div>';
-    rpc("quiz_submit", { p_name: myName(), p_answers: answers, p_duration: secs, p_mode: A.mode })
+    rpc("quiz_submit", { p_name: myName(), p_token: myToken(), p_answers: answers, p_duration: secs, p_mode: A.mode })
       .then(function(res){
         if(!res || !res.ok){ throw new Error((res && res.error) || "تعذّر حفظ النتيجة"); }
+        if(res.token){ setIdent(res.name || myName(), res.token); }
         var byId = {};
         A.items.forEach(function(q){ byId[q.id] = q; });
         var review = (res.items||[]).map(function(it){
@@ -570,7 +580,7 @@
     if(!t) return;
 
     if(t.hasAttribute("data-name")){
-      setMyName(t.getAttribute("data-name"));
+      setIdent(t.getAttribute("data-name"), t.getAttribute("data-token") || "");
       state.screen = "home"; render(); return;
     }
     if(t.hasAttribute("data-skill")){
@@ -590,7 +600,7 @@
       var v = (document.getElementById("newname").value || "").trim();
       if(v.length < 2){ setNotice("اكتب اسمًا من حرفين على الأقل.", "err"); return; }
       setNotice("");
-      setMyName(v);
+      setIdent(v, "");
       render();
       return;
     }
@@ -598,7 +608,12 @@
       var pin = (document.getElementById("pin").value || "").trim();
       if(!pin){ setNotice("أدخل رمز المعلم.", "err"); return; }
       rpc("quiz_report", { p_pin: pin }).then(function(res){
-        if(!res || !res.ok){ setNotice("الرمز غير صحيح.", "err"); return; }
+        if(!res || !res.ok){
+          if(res && res.error === "locked"){
+            setNotice("محاولات كثيرة برمز خاطئ. جرّب بعد "+Math.ceil((res.retry_after_sec||900)/60)+" دقيقة.", "err");
+          } else { setNotice("الرمز غير صحيح.", "err"); }
+          return;
+        }
         setNotice("");
         state.report = res; renderTeacher();
       }).catch(function(err){
